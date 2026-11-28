@@ -78,6 +78,7 @@ For bugs and suggestions, open an [issue](https://github.com/artemcrytw-sketch/l
 
 ## Verification
 
+- [GitHub Actions](https://github.com/artemcrytw-sketch/last-strike/actions) runs the simulation tests and production build for pull requests. Successful builds from `main` update the web demo.
 - `npm test` exercises the TypeScript combat simulation, including a complete input-driven run through RONIN.
 - `npm run test:browser` starts a temporary Vite server and runs the desktop flow in Playwright. On Windows it uses installed Edge when available. Elsewhere run `npx playwright install chromium` first, or set `LAST_STRIKE_BROWSER` to a Chromium executable.
 - After `npm run build`, set `LAST_STRIKE_RELEASE=1` in your shell and rerun `npm run test:browser` for the production files. Set `LAST_STRIKE_RESULTS` to choose the screenshot folder. A saved build can be tested with `LAST_STRIKE_BUILD`.

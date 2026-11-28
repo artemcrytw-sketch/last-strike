@@ -1,5 +1,9 @@
 # LAST STRIKE development status
 
+## GitHub delivery
+
+The repository tracks the game source, runtime assets, licenses, and development tests. Local captures, build outputs, and ZIPs are ignored. GitHub Releases holds the downloadable web build, and GitHub Actions checks pull requests and deploys successful `main` builds to GitHub Pages. The README has the player guide and a map of the systems for future changes.
+
 ## Storm and RONIN overhaul — 2026-11-28
 
 The first wave opens with a single Hunter. Subsequent enemies arrive closer together, and wave two mixes Hunter rushes, Gunslinger bursts, and Enforcer ground threats. Clearing wave two immediately starts a 2.6-second storm warning at a fixed entry point. RONIN descends through that gate in wave three. After victory the roof clears for 3.2 seconds before the first endless wave, whose squads rotate through three compositions.

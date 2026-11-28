@@ -9,7 +9,9 @@ const local = { host: '127.0.0.1', port: 0 }
 const server = process.env.LAST_STRIKE_TEST_URL ? undefined : release
   ? await preview({ preview: local, build: { outDir: process.env.LAST_STRIKE_BUILD ?? 'dist' } })
   : await createServer({ server: local }).then(server => server.listen())
-const base = process.env.LAST_STRIKE_TEST_URL ?? server?.resolvedUrls?.local[0]
+const base = new URL(process.env.LAST_STRIKE_TEST_URL ?? server?.resolvedUrls?.local[0])
+if (!base.pathname.endsWith('/')) base.pathname += '/'
+const showcase = new URL('?showcase=1' + (release ? '' : '&test=1'), base).href
 const edge = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const output = process.env.LAST_STRIKE_RESULTS ?? 'test-results/overhaul'
 await mkdir(output, { recursive: true })
@@ -23,7 +25,7 @@ try {
   page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
   page.on('response', r => { if (r.ok()) delivered.add(new URL(r.url()).pathname) })
   const screen = name => page.waitForSelector(`#stage[data-screen=${name}]`)
-  await page.goto(base)
+  await page.goto(base.href)
   await screen('menu')
   await page.screenshot({ path: output + '/01-menu.png' })
   await page.getByRole('button', { name: 'Controls' }).click()
@@ -79,7 +81,7 @@ try {
   await page.setViewportSize({ width: 820, height: 620 })
   await page.waitForFunction(() => document.querySelector('canvas').getBoundingClientRect().width <= 820)
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto(base + '/?showcase=1' + (release ? '' : '&test=1'))
+  await page.goto(showcase)
   await screen('menu')
   await page.getByRole('button', { name: 'Play' }).click()
   await screen('playing')
@@ -115,7 +117,9 @@ try {
   await page.screenshot({ path: output + '/02-break.png' })
   await page.waitForFunction(() => !document.querySelector('canvas').classList.contains('break-world'), null, { timeout: 4500 })
   assert.ok(await page.locator('#hint').isVisible())
-  assert.ok(delivered.has('/fx/gather.png') && delivered.has('/fx/cleave.png') && delivered.has('/audio/club-diver.ogg'))
+  for (const asset of ['fx/gather.png', 'fx/cleave.png', 'audio/club-diver.ogg']) {
+    assert.ok(delivered.has(new URL(asset, base).pathname), `Expected the game to load ${asset}`)
+  }
   if (!release) {
     assert.ok(!(await page.evaluate(() => window.lastStrikeTest.sprites())).includes('px-contrast'))
     await page.keyboard.press('1')
@@ -209,7 +213,7 @@ try {
   if (!release) {
     const stress = await browser.newPage({ viewport: { width: 1440, height: 900 } })
     try {
-      await stress.goto(base + '?showcase=1&test=1')
+      await stress.goto(showcase)
       await stress.getByRole('button', { name: 'Play' }).click()
       await stress.waitForFunction(() => window.lastStrikeTest.tracks().length === 2)
       const sample = await stress.evaluate(() => new Promise(resolve => {
