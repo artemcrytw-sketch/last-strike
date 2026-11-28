@@ -1,0 +1,122 @@
+{
+  "cut": {
+    "id": "melee/sword-slash",
+    "width": 81,
+    "height": 64,
+    "count": 12,
+    "seconds": 0.145,
+    "pivotX": 0.2962962962962963,
+    "pivotY": 0.59375,
+    "loop": false
+  },
+  "cross": {
+    "id": "melee/double-slash",
+    "width": 78,
+    "height": 66,
+    "count": 12,
+    "seconds": 0.165,
+    "pivotX": 0.14102564102564102,
+    "pivotY": 0.5454545454545454,
+    "loop": false
+  },
+  "cleave": {
+    "id": "melee/heavy-cleave",
+    "width": 103,
+    "height": 80,
+    "count": 12,
+    "seconds": 0.15,
+    "pivotX": 0.3106796116504854,
+    "pivotY": 0.6875,
+    "loop": false
+  },
+  "spark": {
+    "id": "impacts/hit-spark",
+    "width": 83,
+    "height": 50,
+    "count": 12,
+    "seconds": 0.23,
+    "pivotX": 0.2891566265060241,
+    "pivotY": 0.5,
+    "loop": false
+  },
+  "critical": {
+    "id": "impacts/crit-hit",
+    "width": 128,
+    "height": 77,
+    "count": 12,
+    "seconds": 0.325,
+    "pivotX": 0.3515625,
+    "pivotY": 0.5584415584415584,
+    "loop": false
+  },
+  "block": {
+    "id": "impacts/parry",
+    "width": 81,
+    "height": 71,
+    "count": 12,
+    "seconds": 0.24,
+    "pivotX": 0.49382716049382713,
+    "pivotY": 0.4788732394366197,
+    "loop": false
+  },
+  "parry": {
+    "id": "impacts/parry",
+    "width": 107,
+    "height": 86,
+    "count": 12,
+    "seconds": 0.39,
+    "pivotX": 0.4953271028037383,
+    "pivotY": 0.5116279069767442,
+    "loop": false
+  },
+  "gather": {
+    "id": "explosions/implosion",
+    "width": 176,
+    "height": 156,
+    "count": 12,
+    "seconds": 0.38,
+    "pivotX": 0.5,
+    "pivotY": 0.5,
+    "loop": false
+  },
+  "burst": {
+    "id": "explosions/plasma-explosion",
+    "width": 192,
+    "height": 166,
+    "count": 12,
+    "seconds": 0.48,
+    "pivotX": 0.5,
+    "pivotY": 0.5,
+    "loop": false
+  },
+  "contrast": {
+    "id": "impacts/impact-frame",
+    "width": 320,
+    "height": 180,
+    "count": 6,
+    "seconds": 0.115,
+    "pivotX": 0.5,
+    "pivotY": 0.5,
+    "loop": false
+  },
+  "landing": {
+    "id": "impacts/heavy-landing",
+    "width": 148,
+    "height": 54,
+    "count": 12,
+    "seconds": 0.35,
+    "pivotX": 0.5,
+    "pivotY": 0.6296296296296297,
+    "loop": false
+  },
+  "puddle": {
+    "id": "water/rain-splash",
+    "width": 158,
+    "height": 53,
+    "count": 24,
+    "seconds": 2.4,
+    "pivotX": 0.5,
+    "pivotY": 0.5283018867924528,
+    "loop": true
+  }
+}
